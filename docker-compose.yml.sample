@@ -1,0 +1,28 @@
+services:
+
+  tracerradiusbridge-zeek:
+    container_name: tracerradiusbridge-zeek
+    image: tracerradiusbridge-zeek
+    build: ./zeek
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    environment:
+      - SNIFF_INTERFACE=eth0
+      - LOG_RETENTION_DAYS=3
+      - ZEEK_LOG_PATH=/nsm/zeek/logs
+    volumes:
+      - ./_DATA/zeek:/nsm/zeek/logs
+    network_mode: host
+    restart: unless-stopped
+
+
+  tracerradiusbridge-bridge:
+    container_name: tracerradiusbridge-bridge
+    image: tracerradiusbridge-bridge
+    build: ./bridge
+    volumes:
+      - ./config.json:/config/config.json:ro
+      - ./_DATA/zeek:/nsm/zeek/logs:ro
+      # - ./bridge:/app                                     # Dev
+    restart: unless-stopped

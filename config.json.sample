@@ -1,0 +1,6 @@
+{
+    "tracer": {
+        "tracerOnionBridgeUrl": "http://your-tracer-server:8000/api/bridge/radius",
+        "tracerOnionBridgeApi": "YOUR_API_KEY_HERE"
+    }
+}
